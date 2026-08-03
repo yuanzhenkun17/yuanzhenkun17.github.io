@@ -1,0 +1,18 @@
+---
+import ArticleCard from "../../components/ArticleCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { articles } from "../../lib/articles";
+---
+
+<BaseLayout title="文章 · Yuankkun" description="Yuankkun 的技术文章、学习笔记与科研记录。">
+  <div class="container">
+    <header class="page-intro">
+      <p class="eyebrow">Writing</p>
+      <h1>文章</h1>
+      <p>记录技术探索、学习思考与科研实践。内容会随着新的学习逐步丰富。</p>
+    </header>
+    <div class="article-list page-list">
+      {articles.map((article) => <ArticleCard {...article} />)}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import type { ArticleFrontmatter } from "../lib/articles";
+
+interface Props extends ArticleFrontmatter {
+  url: string;
+}
+
+const { url, title, description, date, dateLabel, category } = Astro.props;
+---
+
+<article class="article-card">
+  <div class="article-card-meta">
+    <time datetime={date}>{dateLabel}</time>
+    <span>{category}</span>
+  </div>
+  <div class="article-card-body">
+    <h3><a href={url}>{title}</a></h3>
+    <p>{description}</p>
+  </div>
+  <a class="article-card-arrow" href={url} aria-label={`阅读：${title}`}>↗</a>
+</article>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout
+  title={`${frontmatter.title} · Yuankkun`}
+  description={frontmatter.description}
+>
+  <div class="container container-reading">
+    <article class="prose-page">
+      <a class="back-link" href="/articles/">← 返回文章</a>
+      <header class="article-header">
+        <p class="eyebrow">{frontmatter.category}</p>
+        <h1>{frontmatter.title}</h1>
+        <div class="article-meta">
+          <time datetime={frontmatter.date}>{frontmatter.dateLabel}</time>
+          <span>{frontmatter.readingTime}</span>
+        </div>
+      </header>
+      <div class="prose">
+        <slot />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
