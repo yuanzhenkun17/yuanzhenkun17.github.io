@@ -11,6 +11,10 @@
 # production
 /build
 
+# local source media (published copies live under /public)
+/image/
+/music/
+
 # local environment files
 .env*
 !.env.example

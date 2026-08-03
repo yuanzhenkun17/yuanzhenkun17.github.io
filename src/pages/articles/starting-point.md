@@ -1,26 +1,15 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
-title: "建站手记：从一个简单的开始"
-description: "关于这个个人网站的第一篇记录。"
+title: "云南毕业旅行"
+description: "毕业旅行中的云南路线与沿途记录。"
 date: "2026-08-03"
 dateLabel: "2026年8月3日"
-category: "随笔思考"
-readingTime: "3 分钟阅读"
+category: "旅行记录"
+readingTime: "11 分钟观看"
 draft: false
 ---
 
-<p class="lead">这是这个网站的起点。先让它清晰、可靠地运行起来，再让内容与设计随着时间自然生长。</p>
-
-## 为什么建立个人网站
-
-社交平台适合即时分享，个人网站则更像一间可以长期整理的书房。文章、项目和学习笔记能够按照自己的方式保存，也能通过一个稳定的网址被访问。
-
-## 第一版做什么
-
-第一版保持克制：提供清楚的导航、舒适的阅读体验和必要的个人信息。文章发布后台、数据库与更多互动功能将在基础稳定之后逐步加入。
-
-> 好的网站不是一次完成的作品，而是一段持续整理与表达的过程。
-
-## 接下来
-
-接下来会继续完善文章系统，并记录技术学习、科研实践与个人项目。这里的每一次更新，也会成为网站自身成长的一部分。
+<video controls preload="metadata" playsinline aria-label="云南毕业旅行视频">
+  <source src="/videos/yunnan-graduation-trip.mp4" type="video/mp4" />
+  你的浏览器不支持视频播放。
+</video>

@@ -9,22 +9,28 @@ import { articles } from "../lib/articles";
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Beijing · Computer Science</p>
-        <h1>在求知与实践之间，<span>留下清晰的思考。</span></h1>
+        <h1>求知与实践间，<span>留下思考。</span></h1>
         <p class="hero-intro">
-          你好，我是 Yuankkun，北京交通大学计算机学院研究生。这里记录我的技术探索、学习思考与科研实践。
+           Yuankkun，蔡徐坤的坤，北京交通大学计算机学院研究生。这里记录我的技术探索、学习思考与科研实践。
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="/articles/">阅读文章 <span>↗</span></a>
           <a class="text-link" href="/about/">了解我 <span>→</span></a>
         </div>
       </div>
-      <div class="hero-mark" aria-hidden="true">
-        <span class="hero-mark-number">01</span>
-        <span class="hero-mark-line"></span>
-        <span class="hero-mark-word">Observe</span>
-        <span class="hero-mark-word">Think</span>
-        <span class="hero-mark-word">Build</span>
-      </div>
+      <figure class="hero-photo">
+        <div class="hero-photo-frame">
+          <img
+            src="/images/home-photo.jpg"
+            alt="Yuankkun 的生活合影"
+            width="1414"
+            height="1280"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+
+      </figure>
     </div>
   </section>
 
@@ -35,7 +41,7 @@ import { articles } from "../lib/articles";
           <p class="eyebrow">Writing</p>
           <h2>近期文章</h2>
         </div>
-        <p>持续整理技术、研究与实践中的所得。</p>
+
         <a class="text-link" href="/articles/">查看全部 <span>→</span></a>
       </div>
       <div class="article-list">
@@ -44,16 +50,5 @@ import { articles } from "../lib/articles";
     </div>
   </section>
 
-  <section class="section">
-    <div class="container home-about">
-      <p class="eyebrow">About</p>
-      <div>
-        <h2>计算机科学研究生，也是一名长期学习者。</h2>
-        <p>
-          我关注技术如何解决真实问题，也珍视把复杂事物讲清楚的过程。这个网站将逐步收录文章、项目与研究笔记。
-        </p>
-        <a class="text-link" href="/about/">更多关于我 <span>→</span></a>
-      </div>
-    </div>
-  </section>
+
 </BaseLayout>
