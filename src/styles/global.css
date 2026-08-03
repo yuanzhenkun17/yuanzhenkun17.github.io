@@ -127,6 +127,30 @@ nav a:hover, .header-contact:hover { color: var(--accent); }
 .prose .music-index { margin: 0 0 8px; color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
 .prose .music-card h2 { margin: 0 0 26px; font-size: 28px; }
 .prose .music-card audio { display: block; width: 100%; height: 42px; }
+.prose .recording-story { margin: 0 0 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+.prose .recording-story-header { margin-bottom: 24px; }
+.prose .recording-story-header p { margin: 0 0 6px; color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
+.prose .recording-story-header h2 { margin: 0; font-size: 28px; }
+.prose .recording-story-collapsible { overflow: hidden; padding-top: 0; border: 1px solid rgba(23, 23, 23, .34); background: var(--surface); box-shadow: 0 8px 24px rgba(0, 0, 0, .035); }
+.prose .recording-story-summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px; cursor: pointer; list-style: none; transition: background 180ms ease; }
+.prose .recording-story-summary:hover { background: var(--accent-soft); }
+.prose .recording-story-summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.prose .recording-story-summary::-webkit-details-marker { display: none; }
+.prose .recording-story-summary > span:first-child { display: grid; gap: 6px; }
+.prose .recording-story-summary small { color: var(--muted); font: 11px Georgia, "Times New Roman", serif; letter-spacing: .15em; text-transform: uppercase; }
+.prose .recording-story-summary strong { color: var(--ink); font-size: 28px; font-weight: 500; line-height: 1.25; }
+.prose .recording-story-toggle { flex: 0 0 auto; padding: 10px 14px; color: var(--surface); background: var(--ink); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; line-height: 1.4; letter-spacing: .04em; transition: transform 180ms ease, background 180ms ease; }
+.prose .recording-story-summary:hover .recording-story-toggle { background: #000; transform: translateY(-1px); }
+.prose .recording-story-toggle::after { content: "  ↓"; }
+.prose .recording-story-collapsible[open] .recording-story-toggle { font-size: 0; }
+.prose .recording-story-collapsible[open] .recording-story-toggle::before { content: "收起录音"; font-size: 13px; }
+.prose .recording-story-collapsible[open] .recording-story-toggle::after { content: "  ↑"; font-size: 13px; }
+.prose .recording-story-content { padding: 0 24px 18px; border-top: 1px solid var(--line); }
+.prose .recording-track { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.prose .recording-track > div { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 12px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.5; }
+.prose .recording-track strong { color: var(--ink); font-weight: 500; }
+.prose .recording-track span { color: var(--muted); font: 12px Georgia, "Times New Roman", serif; }
+.prose .recording-track audio { display: block; width: 100%; height: 42px; }
 .prose blockquote { margin: 44px 0; padding: 24px 30px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 20px; }
 .prose pre { overflow-x: auto; padding: 22px; border-radius: 2px; background: var(--ink); color: var(--surface); font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .prose :not(pre) > code { padding: 2px 6px; background: var(--accent-soft); color: var(--accent); font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; }
