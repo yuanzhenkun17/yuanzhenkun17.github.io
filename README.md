@@ -47,6 +47,6 @@ npm run build
 1. 打开仓库的 **Settings → Pages**。
 2. 将 **Source** 设置为 **GitHub Actions**。
 3. 等待 `Deploy to GitHub Pages` 工作流完成。
-4. 在 Pages 设置中绑定 `www.yuankkun.com`。
+4. 访问 `https://yuanzhenkun17.github.io`。
 
-`public/CNAME` 已配置为 `www.yuankkun.com`。域名 DNS 记录需要在域名服务商处另行设置。
+个人主页仓库命名为 `yuanzhenkun17.github.io`，因此不需要购买或配置自定义域名。
