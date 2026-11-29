@@ -6,9 +6,10 @@ date: "2026-08-30"
 dateLabel: "2026年8月30日"
 category: "Agent 挑战赛"
 readingTime: "1 分钟阅读"
-backHref: "/projects/"
-backLabel: "返回项目"
+backHref: "/projects/personal/"
+backLabel: "返回个人项目"
 draft: false
+group: personal
 ---
 
 # [字节agent挑战赛] Night Council

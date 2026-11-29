@@ -1,18 +1,18 @@
 ---
-import ArticleCard from "../../components/ArticleCard.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { projects } from "../../lib/projects";
+import { projectGroups } from "../../lib/projects";
 ---
 
 <BaseLayout title="项目 · Yuankkun" description="Yuankkun 的研究项目与工程实践。">
   <div class="container">
-    <header class="page-intro">
-      <p class="eyebrow">Projects</p>
-      <h1>项目</h1>
-      <p>记录研究项目、工程实践，以及从问题分析到方案落地的完整过程。</p>
-    </header>
-    <div class="article-list page-list">
-      {projects.map((project) => <ArticleCard {...project} />)}
+    <header class="page-intro"><h1>项目</h1></header>
+    <div class="project-entries page-list">
+      {projectGroups.map((group) => (
+        <a class="project-entry" href={`/projects/${group.slug}/`}>
+          <div class="project-entry-icon"><img src={group.icon} alt="" width="240" height="140" /></div>
+          <div class="project-entry-label"><h2>{group.title}</h2><span aria-hidden="true">↗</span></div>
+        </a>
+      ))}
     </div>
   </div>
 </BaseLayout>

@@ -6,13 +6,14 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  showFooter?: boolean;
 }
 
 const {
   title = "Yuankkun · 个人网站",
   description = "北京交通大学计算机学院研究生的个人网站，记录技术探索、学习思考与科研实践。",
+  showFooter = true,
 } = Astro.props;
-
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -20,20 +21,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#171717" />
+    <meta name="theme-color" content="#101010" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>
+    <div class="starfield" aria-hidden="true"></div>
+    <canvas class="space-canvas" data-space-canvas aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main-content">跳到正文</a>
     <div class="site-shell">
       <SiteHeader />
-      <main><slot /></main>
-      <SiteFooter />
+      <main id="main-content" tabindex="-1"><slot /></main>
+      {showFooter && <SiteFooter />}
     </div>
-    <script is:inline src="/scripts/site.js"></script>
+    <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+    <div class="cursor-ring" data-cursor-ring aria-hidden="true"></div>
+    <script is:inline src="/scripts/site.js" defer></script>
+    <script is:inline src="/scripts/space.js" defer></script>
   </body>
 </html>

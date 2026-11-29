@@ -1,0 +1,25 @@
+---
+import ArticleCard from "../../components/ArticleCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { projectGroups, projects } from "../../lib/projects";
+
+export function getStaticPaths() {
+  return projectGroups.map((group) => ({ params: { group: group.slug }, props: { group } }));
+}
+const { group } = Astro.props;
+const entries = projects.filter((project) => project.group === group.slug);
+---
+
+<BaseLayout title={`${group.title} · 项目 · Yuankkun`}>
+  <div class="container">
+    <header class="page-intro">
+      <a class="back-link" href="/projects/">← 返回项目</a>
+      <h1 class="project-group-title">{group.title}</h1>
+    </header>
+    {entries.length > 0 ? (
+      <div class="article-list page-list">{entries.map((project) => <ArticleCard {...project} />)}</div>
+    ) : (
+      <div class="project-empty page-list"><p>暂无项目，后续更新。</p></div>
+    )}
+  </div>
+</BaseLayout>

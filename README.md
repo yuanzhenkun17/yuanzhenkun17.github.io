@@ -7,6 +7,8 @@
 ```bash
 npm install
 npm run dev
+
+更新文章：npm run publish:article
 ```
 
 本地地址默认为 `http://localhost:4321`。

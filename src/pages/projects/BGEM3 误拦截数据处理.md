@@ -6,9 +6,10 @@ date: "2026-08-04"
 dateLabel: "2026年8月4日"
 category: "数据处理"
 readingTime: "20 分钟阅读"
-backHref: "/projects/"
-backLabel: "返回项目"
+backHref: "/projects/unisound/"
+backLabel: "返回云知声"
 draft: false
+group: unisound
 ---
 
 # 803 BGE 误拦数据项目：完整处理过程说明

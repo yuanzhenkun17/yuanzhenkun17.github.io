@@ -1,17 +1,18 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
-title: "[unisound 实习] Uni-Guard 文本安全审核"
+title: "Uni-Guard 文本安全审核"
 description: "介绍规则、BGE-M3 与 Qwen3Guard-Stream 协同的分层内容安全架构，以及模型训练、数据构建和对齐方法。"
 date: "2026-08-30"
 dateLabel: "2026年8月30日"
 category: "模型安全"
 readingTime: "6 分钟阅读"
-backHref: "/projects/"
-backLabel: "返回项目"
+backHref: "/projects/unisound/"
+backLabel: "返回云知声"
 draft: false
+group: unisound
 ---
 
-# [unisound 实习] Uni-Guard 文本安全审核项目介绍
+# Uni-Guard 文本安全审核项目介绍
 
 ## 项目概述
 

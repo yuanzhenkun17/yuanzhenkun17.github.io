@@ -1,17 +1,18 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
-title: "[unisound 实习] CHIP 智能病历质控"
+title: "CHIP 智能病历质控"
 description: "围绕 19 项病历质控点，完成病历结构化、规则质控、Thinking 模型复核，以及 SFT 与 DAPO 数据生产。"
 date: "2026-08-30"
 dateLabel: "2026年8月30日"
 category: "医疗大模型"
 readingTime: "9 分钟阅读"
-backHref: "/projects/"
-backLabel: "返回项目"
+backHref: "/projects/unisound/"
+backLabel: "返回云知声"
 draft: false
+group: unisound
 ---
 
-# [unisound 实习] CHIP 智能病历质控项目说明
+# CHIP 智能病历质控项目说明
 
 ## 1. 项目概述
 

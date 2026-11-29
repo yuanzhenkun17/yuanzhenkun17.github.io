@@ -6,8 +6,8 @@ date: "2026-08-06"
 dateLabel: "2026年8月6日"
 category: "模型安全"
 readingTime: "8 分钟阅读"
-backHref: "/projects/"
-backLabel: "返回项目"
+backHref: "/projects/unisound/"
+backLabel: "返回云知声"
 draft: false
 ---
 

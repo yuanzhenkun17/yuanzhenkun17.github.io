@@ -1,0 +1,12 @@
+---
+import PhotoArticleLayout from "../../layouts/PhotoArticleLayout.astro";
+
+const photos = [
+  { src: "/images/about/photo-4.jpg", width: 1276, height: 1702, alt: "户外蓝天下的多人合影" },
+  { src: "/images/about/photo-2.jpg", width: 1703, height: 1280, alt: "贴满照片与贴纸的墙前，两人的室内合影" },
+  { src: "/images/about/photo-3.jpg", width: 1024, height: 1632, alt: "穿灰色上衣站在砖墙小巷中的个人照片" },
+  { src: "/images/about/photo-1.jpg", width: 1279, height: 1704, alt: "戴眼镜、穿浅蓝色上衣的室内个人照片" },
+];
+---
+
+<PhotoArticleLayout title="生活中的我" photos={photos} />

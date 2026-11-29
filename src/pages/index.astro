@@ -1,55 +1,28 @@
 ---
-import ArticleCard from "../components/ArticleCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { articles } from "../lib/articles";
 ---
 
-<BaseLayout>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Beijing · Computer Science</p>
-        <h1>求知与实践间，<span>留下思考。</span></h1>
-        <p class="hero-intro">
-           Yuankkun，蔡徐坤的坤，北京交通大学计算机学院研究生。这里记录我的技术探索、学习思考与科研实践。
+<BaseLayout showFooter={false}>
+  <section class="home-hero">
+    <div class="home-grid">
+      <div class="home-copy">
+        <h1>保持好奇。<br /><span>不断探索。</span></h1>
+        <p class="home-intro">
+          我是 <strong>Yuankkun</strong>，北京交通大学计算机学院研究生。<br />
+          在这里，记录技术探索、科研实践，<br />
+          以及代码之外的生活。
         </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="/projects/">查看项目经历 <span>↗</span></a>
-          <a class="button button-secondary" href="/articles/">阅读文章 <span>→</span></a>
-          <a class="text-link" href="/about/">了解我 <span>→</span></a>
-        </div>
       </div>
-      <figure class="hero-photo">
-        <div class="hero-photo-frame">
-          <img
-            src="/images/home-photo.jpg"
-            alt="Yuankkun 的生活合影"
-            width="1414"
-            height="1280"
-            loading="eager"
-            fetchpriority="high"
-          />
+      <div class="portrait-column">
+        <figure class="portrait">
+          <img src="/images/avatar.png" alt="Yuankkun 的黑白线条头像" width="1254" height="1254" loading="eager" fetchpriority="high" />
+        </figure>
+        <div class="home-links">
+          <a class="home-link home-link-primary" href="/projects/">项目 <span aria-hidden="true">↗</span></a>
+          <a class="home-link" href="/articles/">文章 <span aria-hidden="true">↗</span></a>
+          <a class="home-link" href="/about/">关于我 <span aria-hidden="true">↗</span></a>
         </div>
-
-      </figure>
-    </div>
-  </section>
-
-  <section class="section section-bordered">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Writing</p>
-          <h2>近期文章</h2>
-        </div>
-
-        <a class="text-link" href="/articles/">查看全部 <span>→</span></a>
-      </div>
-      <div class="article-list">
-        {articles.slice(0, 3).map((article) => <ArticleCard {...article} />)}
       </div>
     </div>
   </section>
-
-
 </BaseLayout>

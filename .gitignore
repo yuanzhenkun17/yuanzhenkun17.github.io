@@ -1,6 +1,9 @@
 # dependencies
 /node_modules
 
+# local design previews
+/.superpowers/
+
 # astro
 /.astro/
 /dist/

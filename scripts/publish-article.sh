@@ -12,7 +12,9 @@ usage() {
 脚本会自动发现：
   - src/pages/articles/ 中新增、修改或删除的 Markdown 文章；
   - src/pages/projects/ 中新增、修改或删除的 Markdown 项目；
-  - public/ 中新增、修改或删除的图片、音频、视频等网站资源。
+  - src/ 中的页面、布局、组件、数据与样式调整；
+  - public/ 中新增、修改或删除的图片、音频、视频等网站资源；
+  - scripts/、README.md 与 .gitignore 中的发布工具及说明调整。
 
 其他目录中的改动不会被提交。
 EOF
@@ -83,21 +85,31 @@ done < <(
   git ls-files --others --exclude-standard -z -- public
 )
 
-if (( ${#changed_pages[@]} == 0 )); then
-  echo "没有发现新增、修改或删除的 Markdown 文章或项目，无需发布。"
+while IFS= read -r -d '' path; do
+  publish_paths+=("$path")
+done < <(
+  git diff --name-only -z -- src scripts README.md .gitignore
+  git ls-files --others --exclude-standard -z -- src scripts README.md .gitignore
+)
+
+if (( ${#publish_paths[@]} == 0 )); then
+  echo "没有发现需要发布的网站改动。"
   exit 0
 fi
 
 echo "自动发现以下文章或项目："
 printf '  - %s\n' "${changed_pages[@]}"
 if (( ${#publish_paths[@]} > ${#changed_pages[@]} )); then
-  echo "同时发现 public/ 中的网站资源，将一起发布。"
+  echo "同时发现主页、样式或 public/ 网站资源，将一起发布。"
 fi
 
-echo "[2/5] 构建并检查 Astro 网站..."
+echo "[2/5]不要惊慌，正在： 构建并检查 Astro 网站..."
 npm run build
+if [[ -f scripts/check-site.mjs ]]; then
+  node --test scripts/check-site.mjs
+fi
 
-echo "[3/5] 暂存自动发现的文章和资源..."
+echo "[3/5]让我找找你需要更新什么 暂存自动发现的文章和资源..."
 git add -- "${publish_paths[@]}"
 if git diff --cached --quiet; then
   echo "没有需要发布的新改动。"
@@ -115,14 +127,14 @@ else
   commit_message="Publish ${#changed_pages[@]} content pages"
 fi
 
-echo "[4/5] 创建提交并推送 main..."
-git commit -m "$commit_message"
+echo "[4/5]好了，我正在上传 创建提交并推送 main..."
+git commit -m "$commit_message" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 if ! git push origin main; then
   echo "普通推送失败，正在使用大文件传输参数重试..." >&2
   git -c http.postBuffer=524288000 -c http.version=HTTP/1.1 push origin main
 fi
 
-echo "[5/5] 等待 GitHub Pages 部署..."
+echo "[5/5] 马上就好！等待 GitHub Pages 部署..."
 if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
   head_sha="$(git rev-parse HEAD)"
   run_id=""

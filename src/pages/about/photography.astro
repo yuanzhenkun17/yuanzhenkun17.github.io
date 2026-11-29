@@ -1,0 +1,13 @@
+---
+import PhotoArticleLayout from "../../layouts/PhotoArticleLayout.astro";
+
+const photos = [
+  { src: "/images/photography/photo-1.jpg", width: 1625, height: 1080, alt: "摄影作品一" },
+  { src: "/images/photography/photo-2.jpg", width: 1625, height: 1080, alt: "摄影作品二" },
+  { src: "/images/photography/photo-3.jpg", width: 2000, height: 1328, alt: "摄影作品三" },
+  { src: "/images/photography/photo-4.jpg", width: 2000, height: 1328, alt: "摄影作品四" },
+  { src: "/images/photography/photo-5.jpg", width: 1625, height: 1080, alt: "摄影作品五" },
+];
+---
+
+<PhotoArticleLayout title="摄影照片" photos={photos} />

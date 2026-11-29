@@ -1,0 +1,25 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  photos: { src: string; width: number; height: number; alt: string }[];
+}
+const { title, photos } = Astro.props;
+---
+
+<BaseLayout title={`${title} · Yuankkun`} description={`${title}，Yuankkun 的照片记录。`}>
+  <div class="container container-reading">
+    <article class="prose-page">
+      <a class="back-link" href="/about/">← 返回关于我</a>
+      <header class="article-header"><h1>{title}</h1></header>
+      <div class="photo-article-gallery">
+        {photos.map((photo) => (
+          <figure class="photo-frame">
+            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+    </article>
+  </div>
+</BaseLayout>

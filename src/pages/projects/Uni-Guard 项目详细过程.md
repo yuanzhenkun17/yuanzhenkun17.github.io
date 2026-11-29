@@ -6,9 +6,10 @@ date: "2026-08-23"
 dateLabel: "2026年8月23日"
 category: "模型安全"
 readingTime: "14 分钟阅读"
-backHref: "/projects/"
-backLabel: "返回项目"
+backHref: "/projects/unisound/"
+backLabel: "返回云知声"
 draft: false
+group: unisound
 ---
 
 # Uni-Guard 项目工作梳理（2026 年 7 月—8 月）

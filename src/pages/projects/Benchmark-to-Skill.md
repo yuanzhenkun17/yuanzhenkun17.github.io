@@ -1,17 +1,18 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
-title: "[unisound 实习] Benchmark-to-Skill：推理策略蒸馏"
+title: "Benchmark-to-Skill：推理策略蒸馏"
 description: "分析六类 Benchmark 的 2,242 条模型执行轨迹，将成功经验与错误模式沉淀为可复用的任务专用 Skill。"
 date: "2026-08-30"
 dateLabel: "2026年8月30日"
 category: "模型评测"
 readingTime: "13 分钟阅读"
-backHref: "/projects/"
-backLabel: "返回项目"
+backHref: "/projects/unisound/"
+backLabel: "返回云知声"
 draft: false
+group: unisound
 ---
 
-# [unisound 实习] Benchmark-to-Skill：基于六类评测轨迹的推理策略蒸馏
+# Benchmark-to-Skill：基于六类评测轨迹的推理策略蒸馏
 
 > 更新时间：2026-08-30  
 > 项目关键词：Benchmark、推理轨迹、错误分析、Trace2Skill、SKILL.md、Inference-time Optimization

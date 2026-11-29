@@ -6,6 +6,7 @@ export type ArticleFrontmatter = {
   category: string;
   readingTime: string;
   draft?: boolean;
+  section?: "articles" | "about";
 };
 
 type MarkdownArticle = {
@@ -17,7 +18,7 @@ const modules = import.meta.glob<MarkdownArticle>("../pages/articles/*.md", {
   eager: true,
 });
 
-export const articles = Object.entries(modules)
+const publishedArticles = Object.entries(modules)
   .map(([file, article]) => ({
     ...article.frontmatter,
     url:
@@ -26,3 +27,6 @@ export const articles = Object.entries(modules)
   }))
   .filter((article) => !article.draft)
   .sort((a, b) => b.date.localeCompare(a.date));
+
+export const articles = publishedArticles.filter((article) => article.section !== "about");
+export const aboutArticles = publishedArticles.filter((article) => article.section === "about");

@@ -1,31 +1,39 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { aboutArticles } from "../lib/articles";
+
+const albums = [
+  { href: "/about/life/", title: "生活中的我" },
+  { href: "/about/photography/", title: "摄影照片" },
+  ...aboutArticles.map((article) => ({ href: article.url, title: article.title })),
+];
 ---
 
-<BaseLayout title="关于我 · Yuankkun" description="关于 Yuankkun。">
+<BaseLayout title="关于我 · Yuankkun" description="认识 Yuankkun：北京交通大学计算机学院研究生，以及代码之外的生活。">
   <div class="container">
     <header class="page-intro">
-      <p class="eyebrow">About</p>
       <h1>关于我</h1>
-      <p>保持好奇，持续学习</p>
+      <p>保持好奇，持续学习，也认真感受生活。</p>
     </header>
     <div class="about-grid">
       <div class="about-statement">
-        <p> <strong>Yuankkun</strong>，北京交通大学计算机学院，研究生。</p>
-        <p>
-
-        </p>
+        <p>你好，我是 <strong>Yuankkun</strong>。<br />在求知与实践之间，<br />留下自己的思考。</p>
+        <p class="about-note">这里记录我的技术探索、学习思考与科研实践，也收藏代码之外的生活片段。</p>
       </div>
       <aside class="about-details" aria-label="个人信息">
         <dl>
           <div><dt>身份</dt><dd>计算机学院研究生</dd></div>
           <div><dt>学校</dt><dd>北京交通大学</dd></div>
-          <div>
-            <dt>邮箱</dt>
-            <dd><a href="mailto:chacongansburg@gmail.com">chacongansburg@gmail.com</a></dd>
-          </div>
+          <div><dt>邮箱</dt><dd><a href="mailto:chacongansburg@gmail.com">chacongansburg@gmail.com</a></dd></div>
         </dl>
       </aside>
+    </div>
+    <div class="album-list page-list" aria-label="个人记录">
+      {albums.map((album) => (
+        <a class="album-link" href={album.href}>
+          <h2>{album.title}</h2><span aria-hidden="true">↗</span>
+        </a>
+      ))}
     </div>
   </div>
 </BaseLayout>

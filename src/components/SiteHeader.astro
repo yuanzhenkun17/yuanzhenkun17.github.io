@@ -1,33 +1,22 @@
 ---
 const navigation = [
-  { href: "/articles/", label: "文章" },
   { href: "/projects/", label: "项目" },
-  { href: "/about/", label: "关于" },
+  { href: "/articles/", label: "文章" },
+  { href: "/about/", label: "关于我" },
 ];
+const pathname = Astro.url.pathname;
 ---
 
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="Yuankkun 首页">
-      <span class="brand-mark">Y</span>
-      <span>Yuankkun</span>
-    </a>
-
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="main-navigation"
-      data-menu-toggle
-    >
-      <span>菜单</span>
-      <span class="menu-icon" aria-hidden="true"></span>
+    <a class="brand" href="/" aria-label="Yuankkun 首页">Yuankkun <span aria-hidden="true">/</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" data-menu-toggle>
+      <span>菜单</span><span class="menu-icon" aria-hidden="true"></span>
     </button>
-
-    <nav id="main-navigation" aria-label="主导航" data-navigation>
-      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    <nav id="main-navigation" class="site-navigation" aria-label="主导航" data-navigation>
+      {navigation.map((item) => (
+        <a href={item.href} aria-current={pathname === item.href ? "page" : undefined} data-active={pathname.startsWith(item.href) || undefined}>{item.label}</a>
+      ))}
     </nav>
-
-    <a class="header-contact" href="mailto:chacongansburg@gmail.com">联系我</a>
   </div>
 </header>
