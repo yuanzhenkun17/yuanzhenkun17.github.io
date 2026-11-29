@@ -60,7 +60,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .portrait::before, .portrait::after { content: ""; position: absolute; pointer-events: none; z-index: -1; border: 1px solid #ffffff14; border-radius: 50%; left: 50%; top: 47%; width: 114%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-28deg); }
 .portrait::before { border-left-color: transparent; border-bottom-color: #ffffff08; }
 .portrait::after { width: 128%; height: 79%; aspect-ratio: auto; transform: translate(-50%, -50%) rotate(-32deg); border-color: #ffffff0c; border-right-color: transparent; }
-.home-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.home-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
 .home-link { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 62px; border: 1px solid #777; padding: 16px; font-size: 17px; transition: background 180ms, color 180ms, border-color 180ms; }
 .home-link-primary { background: var(--ink); color: #101010; border-color: var(--ink); }
 .home-link:hover { background: #d5d5d0; color: #101010; border-color: #d5d5d0; }

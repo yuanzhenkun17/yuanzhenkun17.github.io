@@ -14,6 +14,7 @@ usage() {
   - src/pages/projects/ 中新增、修改或删除的 Markdown 项目；
   - src/ 中的页面、布局、组件、数据与样式调整；
   - public/ 中新增、修改或删除的图片、音频、视频等网站资源；
+  - 小工具/ 中的工具组件、样式、逻辑与测试；
   - scripts/、README.md 与 .gitignore 中的发布工具及说明调整。
 
 其他目录中的改动不会被提交。
@@ -92,19 +93,33 @@ done < <(
   git ls-files --others --exclude-standard -z -- src scripts README.md .gitignore
 )
 
+# Publish executable tool sources, not private notes or original image assets.
+while IFS= read -r -d '' path; do
+  publish_paths+=("$path")
+done < <(
+  git diff --name-only -z -- '小工具/*.astro' '小工具/*.js' '小工具/*.mjs' '小工具/*.css'
+  git ls-files --others --exclude-standard -z -- '小工具/*.astro' '小工具/*.js' '小工具/*.mjs' '小工具/*.css'
+)
+
 if (( ${#publish_paths[@]} == 0 )); then
   echo "没有发现需要发布的网站改动。"
   exit 0
 fi
 
-echo "自动发现以下文章或项目："
-printf '  - %s\n' "${changed_pages[@]}"
+echo "自动发现以下网站改动："
+printf '  - %s\n' "${publish_paths[@]}"
 if (( ${#publish_paths[@]} > ${#changed_pages[@]} )); then
   echo "同时发现主页、样式或 public/ 网站资源，将一起发布。"
 fi
 
 echo "[2/5]不要惊慌，正在： 构建并检查 Astro 网站..."
 npm run build
+if [[ -f 小工具/random/random.test.mjs ]]; then
+  node --test 小工具/random/random.test.mjs
+fi
+if [[ -f 小工具/emoji复制/data.test.mjs ]]; then
+  node --test 小工具/emoji复制/data.test.mjs
+fi
 if [[ -f scripts/check-site.mjs ]]; then
   node --test scripts/check-site.mjs
 fi
@@ -123,6 +138,8 @@ if (( ${#changed_pages[@]} == 1 )); then
     src/pages/projects/*) commit_message="Publish project: $page_name" ;;
     *) commit_message="Publish article: $page_name" ;;
   esac
+elif (( ${#changed_pages[@]} == 0 )); then
+  commit_message="Publish website tools and updates"
 else
   commit_message="Publish ${#changed_pages[@]} content pages"
 fi
@@ -155,7 +172,7 @@ fi
 
 echo
 echo "发布完成："
-for page in "${changed_pages[@]}"; do
+for page in ${changed_pages[@]+"${changed_pages[@]}"}; do
   if [[ -f "$page" ]]; then
     relative_path="${page#src/pages/}"
     section="${relative_path%%/*}"

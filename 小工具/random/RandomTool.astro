@@ -1,0 +1,72 @@
+<div class="container random-page" data-random-tool>
+  <header class="page-intro">
+    <a class="back-link" href="/tools/">← 返回小工具</a>
+    <h1>随机选择</h1>
+  </header>
+  <form class="random-layout" novalidate>
+    <div class="settings">
+      <fieldset class="modes">
+        <legend class="visually-hidden">选择抽取方式</legend>
+        <label><input type="radio" name="mode" value="number" checked /><span>数字范围</span></label>
+        <label><input type="radio" name="mode" value="options" /><span>自定义选项</span></label>
+      </fieldset>
+      <div data-number-fields>
+        <div class="range-fields">
+          <label for="random-start">起始值<input id="random-start" name="start" type="text" inputmode="text" value="1" autocomplete="off" aria-describedby="range-help random-error" /></label>
+          <span class="range-divider" aria-hidden="true">—</span>
+          <label for="random-end">结束值<input id="random-end" name="end" type="text" inputmode="text" value="100" autocomplete="off" aria-describedby="range-help random-error" /></label>
+        </div>
+        <p class="hint" id="range-help">随机抽取一个整数，包含起始值和结束值。</p>
+      </div>
+      <div data-options-fields hidden>
+        <label for="random-options">待选内容<textarea id="random-options" name="options" rows="6" placeholder="张三&#10;李四&#10;王五" aria-describedby="options-help random-error"></textarea></label>
+        <p class="hint" id="options-help">每行一个选项，也可用逗号或顿号分隔。重复选项会增加被抽中的机会。</p>
+      </div>
+      <p class="error" id="random-error" role="alert" data-error></p>
+      <button class="button button-primary draw-button" type="submit" disabled>抽取一次 <span aria-hidden="true">↗</span></button>
+      <noscript><p class="hint">请启用 JavaScript 后使用随机选择，所有输入仅在本地处理。</p></noscript>
+    </div>
+    <section class="result-panel" aria-label="抽取结果">
+      <span class="result-label">会是什么呢</span>
+      <div class="result" role="status" aria-live="polite" aria-atomic="true" data-result>等待抽取</div>
+    </section>
+  </form>
+</div>
+
+<script>
+  import './client.js';
+</script>
+
+<style>
+  .random-page { padding-bottom: 100px; }
+  .page-intro h1 { margin-top: 25px; }
+  .random-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 70px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .settings { min-width: 0; }
+  .modes { display: flex; gap: 8px; margin: 0 0 36px; padding: 0; border: 0; }
+  .modes label { position: relative; flex: 1; cursor: pointer; }
+  .modes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .modes span { display: block; text-align: center; padding: 12px; border: 1px solid var(--line); font-size: 14px; }
+  .modes input:checked + span { background: var(--ink); color: var(--background); border-color: var(--ink); }
+  .modes input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .range-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: end; }
+  label { display: block; font-size: 13px; color: var(--muted); }
+  input[type="text"], textarea { display: block; width: 100%; margin-top: 10px; border: 1px solid #ffffff40; background: #141414; color: var(--ink); border-radius: 0; padding: 15px; font: inherit; font-size: 17px; }
+  textarea { resize: vertical; min-height: 170px; line-height: 1.8; }
+  .range-divider { color: var(--muted); padding-bottom: 16px; }
+  .hint { color: var(--muted); font-size: 12px; line-height: 1.9; margin: 18px 0 0; }
+  .error { min-height: 26px; color: var(--ink); font-size: 13px; margin: 22px 0 12px; }
+  .draw-button { justify-content: space-between; width: 100%; cursor: pointer; }
+  .draw-button:disabled { opacity: .5; cursor: not-allowed; }
+  .result-panel { min-width: 0; min-height: 300px; border-left: 1px solid var(--line); padding: 30px 0 30px 60px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .result-label { font-size: 13px; color: var(--muted); }
+  .result { max-width: 100%; font-size: clamp(32px, 4.5vw, 66px); font-weight: 400; line-height: 1.4; letter-spacing: -.035em; overflow-wrap: anywhere; white-space: pre-wrap; margin: 28px 0 18px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) {
+    .random-page { padding-bottom: 60px; }
+    .random-layout { grid-template-columns: 1fr; gap: 35px; padding-top: 28px; }
+    .result-panel { border-left: 0; border-top: 1px solid var(--line); padding: 28px 0 0; min-height: 230px; }
+    .result { font-size: 42px; }
+    .range-fields { gap: 12px; }
+  }
+</style>

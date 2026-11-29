@@ -6,10 +6,10 @@ import { test } from 'node:test';
 const read = (path) => readFile(path, 'utf8');
 const home = await read('dist/index.html');
 
-test('首页只有介绍、头像和三个独立页面入口', () => {
+test('首页只有介绍、头像和四个独立页面入口', () => {
   assert.match(home, /class="home-hero"/);
   assert.doesNotMatch(home, /class="site-footer"|近期文章|BEIJING|PERSONAL SPACE/);
-  for (const [href, label] of [['/projects/', '项目'], ['/articles/', '文章'], ['/about/', '关于我']]) {
+  for (const [href, label] of [['/projects/', '项目'], ['/articles/', '文章'], ['/about/', '关于我'], ['/tools/', '小工具']]) {
     assert.match(home, new RegExp(`class="home-link[^" ]*(?: [^"]*)?" href="${href}"[^>]*>${label}`));
   }
 });
@@ -89,6 +89,26 @@ test('所有原Markdown路径与正文媒体结构保留', async () => {
       }
     }
   }
+});
+
+test('小工具列表与随机选择表单可访问', async () => {
+  assert.ok(home.includes('href="/tools/"'));
+  const list = await read('dist/tools/index.html');
+  assert.ok(list.includes('href="/tools/random/"'));
+  const tool = await read('dist/tools/random/index.html');
+  assert.ok(tool.includes('data-random-tool'));
+  assert.ok(tool.includes('name="start"'));
+  assert.ok(tool.includes('name="options"'));
+  assert.ok(tool.includes('aria-live="polite"'));
+});
+
+test('小彩蛋按顺序展示三图一文线索', async () => {
+  assert.ok((await read('dist/tools/index.html')).includes('href="/tools/easter-egg/"'));
+  const html = await read('dist/tools/easter-egg/index.html');
+  assert.ok(html.includes('谜底4个数字，猜到之后vx发给坤，领取奖励'));
+  assert.ok(html.includes('[2,6][2,7][2,8][2,9]表情相同的地方，再少一点'));
+  assert.equal((html.match(/class="egg-clue"/g) ?? []).length, 4);
+  for (const n of [1, 2, 4]) assert.ok(html.includes(`clue-${n}.png`));
 });
 
 test('公共布局提供渐进增强导航与独立互动层', async () => {
