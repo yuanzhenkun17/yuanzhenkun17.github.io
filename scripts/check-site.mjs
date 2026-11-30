@@ -106,7 +106,7 @@ test('小彩蛋按顺序展示三图一文线索', async () => {
   assert.ok((await read('dist/tools/index.html')).includes('href="/tools/easter-egg/"'));
   const html = await read('dist/tools/easter-egg/index.html');
   assert.ok(html.includes('谜底4个数字，猜到之后vx发给坤，领取奖励'));
-  assert.ok(html.includes('[2,6][2,7][2,8][2,9]表情相同的地方，再少一点'));
+  assert.ok(html.includes('顺次[20][21][22][23]表情相同的地方，再少一点'));
   assert.equal((html.match(/class="egg-clue"/g) ?? []).length, 4);
   for (const n of [1, 2, 4]) assert.ok(html.includes(`clue-${n}.png`));
 });
