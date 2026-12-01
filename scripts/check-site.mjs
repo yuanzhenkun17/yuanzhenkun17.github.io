@@ -105,10 +105,21 @@ test('小工具列表与随机选择表单可访问', async () => {
 test('小彩蛋按顺序展示三图一文线索', async () => {
   assert.ok((await read('dist/tools/index.html')).includes('href="/tools/easter-egg/"'));
   const html = await read('dist/tools/easter-egg/index.html');
-  assert.ok(html.includes('谜底4个数字，猜到之后vx发给坤，领取奖励'));
+  assert.ok(html.includes('谜底4个数字（每个都是个位数），猜到之后vx发给坤，领取奖励'));
   assert.ok(html.includes('顺次[20][21][22][23]表情相同的地方，再少一点'));
   assert.equal((html.match(/class="egg-clue"/g) ?? []).length, 4);
   for (const n of [1, 2, 4]) assert.ok(html.includes(`clue-${n}.png`));
+});
+
+test('人体图谱入口、模型与许可可用且停用鼠标特效', async () => {
+  assert.ok((await read('dist/tools/index.html')).includes('href="/tools/anatomy/"'));
+  const html = await read('dist/tools/anatomy/index.html');
+  assert.ok(html.includes('data-anatomy'));
+  assert.ok(html.includes('data-group="DeepMuscles"'));
+  assert.ok(html.includes('LICENSE_AND_ATTRIBUTION.txt'));
+  assert.ok(!html.includes('src="/scripts/space.js"'));
+  await access('dist/models/anatomy/anatomy.glb');
+  await access('dist/models/anatomy/LICENSE_AND_ATTRIBUTION.txt');
 });
 
 test('公共布局提供渐进增强导航与独立互动层', async () => {

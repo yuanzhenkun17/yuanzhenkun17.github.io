@@ -7,12 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   showFooter?: boolean;
+  spaceEffects?: boolean;
 }
 
 const {
   title = "Yuankkun · 个人网站",
   description = "北京交通大学计算机学院研究生的个人网站，记录技术探索、学习思考与科研实践。",
-  showFooter = true,
+  showFooter = false,
+  spaceEffects = true,
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -41,6 +43,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
     <div class="cursor-ring" data-cursor-ring aria-hidden="true"></div>
     <script is:inline src="/scripts/site.js" defer></script>
-    <script is:inline src="/scripts/space.js" defer></script>
+    {spaceEffects && <script is:inline src="/scripts/space.js" defer></script>}
   </body>
 </html>

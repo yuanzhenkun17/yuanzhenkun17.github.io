@@ -89,16 +89,16 @@ done < <(
 while IFS= read -r -d '' path; do
   publish_paths+=("$path")
 done < <(
-  git diff --name-only -z -- src scripts README.md .gitignore
-  git ls-files --others --exclude-standard -z -- src scripts README.md .gitignore
+  git diff --name-only -z -- src scripts README.md .gitignore package.json package-lock.json
+  git ls-files --others --exclude-standard -z -- src scripts README.md .gitignore package.json package-lock.json
 )
 
 # Publish executable tool sources, not private notes or original image assets.
 while IFS= read -r -d '' path; do
   publish_paths+=("$path")
 done < <(
-  git diff --name-only -z -- '小工具/*.astro' '小工具/*.js' '小工具/*.mjs' '小工具/*.css'
-  git ls-files --others --exclude-standard -z -- '小工具/*.astro' '小工具/*.js' '小工具/*.mjs' '小工具/*.css'
+  git diff --name-only -z -- '小工具/*.astro' '小工具/*.js' '小工具/*.mjs' '小工具/*.cjs' '小工具/*.css' '小工具/light-path/SOURCE.md'
+  git ls-files --others --exclude-standard -z -- '小工具/*.astro' '小工具/*.js' '小工具/*.mjs' '小工具/*.cjs' '小工具/*.css' '小工具/light-path/SOURCE.md'
 )
 
 if (( ${#publish_paths[@]} == 0 )); then
@@ -119,6 +119,12 @@ if [[ -f 小工具/random/random.test.mjs ]]; then
 fi
 if [[ -f 小工具/emoji复制/data.test.mjs ]]; then
   node --test 小工具/emoji复制/data.test.mjs
+fi
+if [[ -f 小工具/人体骨骼肌肉模型-5MB/state.test.mjs ]]; then
+  node --test 小工具/人体骨骼肌肉模型-5MB/state.test.mjs
+fi
+if [[ -f 小工具/light-path/verify-levels.cjs ]]; then
+  node 小工具/light-path/verify-levels.cjs
 fi
 if [[ -f scripts/check-site.mjs ]]; then
   node --test scripts/check-site.mjs

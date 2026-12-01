@@ -1,0 +1,111 @@
+<div class="container anatomy-page" data-anatomy>
+  <header class="page-intro">
+    <a class="back-link" href="/tools/">← 返回小工具</a>
+    <h1>人体结构图谱</h1>
+  </header>
+  <div class="atlas-toolbar">
+    <fieldset><legend>显示分层</legend>
+      <label><input type="checkbox" data-group="Bones" checked />骨骼</label>
+      <label><input type="checkbox" data-group="SuperficialMuscles" checked />浅层肌肉</label>
+      <label><input type="checkbox" data-group="DeepMuscles" />深层肌肉</label>
+    </fieldset>
+    <div class="atlas-actions">
+      <button type="button" data-restore disabled>恢复全部</button>
+      <button type="button" data-reset disabled>重置视角</button>
+    </div>
+  </div>
+  <div class="atlas-layout">
+    <div class="viewer" data-viewer>
+      <p class="load-status" data-loading role="status">正在加载人体模型…</p>
+      <div class="view-controls" aria-label="模型视角控制">
+        <div class="drag-modes" role="group" aria-label="拖动方式">
+          <button type="button" data-drag-mode="rotate" aria-pressed="true">旋转</button>
+          <button type="button" data-drag-mode="pan" aria-pressed="false">平移</button>
+        </div>
+        <div class="pan-controls" role="group" aria-label="移动模型">
+          <button type="button" data-pan="up" aria-label="向上移动模型">↑</button>
+          <button type="button" data-pan="left" aria-label="向左移动模型">←</button>
+          <button type="button" data-center>回到中心</button>
+          <button type="button" data-pan="right" aria-label="向右移动模型">→</button>
+          <button type="button" data-pan="down" aria-label="向下移动模型">↓</button>
+        </div>
+      </div>
+      <p class="viewer-help" data-viewer-help>拖动旋转 · 切换平移可上下移动 · 滚轮 / 双指缩放</p>
+    </div>
+    <aside class="atlas-sidebar" aria-label="结构选择与说明">
+      <label class="search-label" for="anatomy-search">查找结构</label>
+      <input id="anatomy-search" type="search" data-search placeholder="中文名称或英文名称" disabled />
+      <p class="search-label" id="structure-list-label">结构列表</p>
+      <div class="structure-list" data-list role="group" aria-labelledby="structure-list-label"></div>
+      <div class="selection-actions">
+        <button type="button" data-hide disabled>隐藏选中</button>
+        <button type="button" data-isolate disabled>单独查看</button>
+      </div>
+      <section class="structure-info" aria-live="polite" aria-atomic="true">
+        <h2 data-name>选择一个结构</h2>
+        <p class="english" data-english>点击模型，或在上方列表中选择。</p>
+        <dl data-details></dl>
+      </section>
+    </aside>
+  </div>
+  <details class="model-information"><summary>模型信息</summary>
+    <a href="/models/anatomy/LICENSE_AND_ATTRIBUTION.txt" target="_blank" rel="noopener noreferrer">来源及授权文件 ↗</a>
+  </details>
+  <noscript><p>此图谱需要启用 JavaScript 和 WebGL。</p></noscript>
+</div>
+<script>
+  import './client.js';
+</script>
+<style>
+  .anatomy-page { width: min(calc(100% - 8vw), 1080px); padding-bottom: 65px; }
+  .page-intro { padding: 48px 0 35px; }
+  .page-intro h1 { margin-top: 22px; font-size: clamp(34px, 4vw, 52px); }
+  .atlas-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+  fieldset { display: flex; flex-wrap: wrap; gap: 20px; border: 0; padding: 0; margin: 0; align-items: center; }
+  legend { float: left; font-size: 12px; color: var(--muted); margin-right: 20px; }
+  fieldset label { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  input[type="checkbox"] { accent-color: white; width: 16px; height: 16px; }
+  button { background: transparent; border: 1px solid #737373; padding: 9px 13px; font-size: 12px; cursor: pointer; }
+  button:hover:not(:disabled) { background: var(--ink); color: var(--background); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .atlas-actions, .selection-actions { display: flex; gap: 10px; }
+  .atlas-layout { display: grid; grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); align-items: start; border: 1px solid var(--line); background: #121212; }
+  .viewer { min-width: 0; aspect-ratio: 2 / 3; position: relative; overflow: hidden; background: radial-gradient(ellipse at center, #252525, #101010 75%); }
+  .viewer :global(canvas) { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .viewer :global(canvas:active) { cursor: grabbing; }
+  .view-controls { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .drag-modes, .pan-controls { display: flex; gap: 4px; }
+  .view-controls button { background: #181818e8; padding: 7px 10px; }
+  .view-controls button[aria-pressed="true"] { background: var(--ink); color: var(--background); }
+  .viewer-help { position: absolute; bottom: 13px; left: 12px; right: 12px; text-align: center; font-size: 11px; color: #b3b3ad; pointer-events: none; margin: 0; }
+  .load-status { position: absolute; top: 40%; left: 20px; right: 20px; text-align: center; font-size: 14px; z-index: 1; }
+  .load-status[hidden] { display: none; }
+  .atlas-sidebar { border-left: 1px solid var(--line); padding: 24px; min-width: 0; max-height: 720px; overflow-y: auto; }
+  .search-label { display: block; font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  input[type="search"] { width: 100%; background: #191919; color: var(--ink); border: 1px solid #737373; border-radius: 0; padding: 10px; font: inherit; font-size: 13px; margin-bottom: 18px; }
+  .structure-list { height: 240px; overflow-y: auto; border: 1px solid #737373; margin-bottom: 18px; }
+  .structure-list :global(.structure-row) { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+  .structure-list :global(button) { border: 0; background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+  .structure-list :global(.eye-toggle) { width: 42px; flex-shrink: 0; padding: 9px; }
+  .structure-list :global(.eye-toggle svg) { display: block; width: 20px; height: 20px; }
+  .structure-list :global(.eye-toggle[aria-pressed="false"]) { color: #888; }
+  .structure-list :global(.structure-select) { flex: 1; padding: 9px 10px; text-align: left; font-size: 13px; }
+  .structure-list :global(.structure-select[aria-pressed="true"]) { background: #ffffff18; }
+  .structure-list :global(button:hover) { background: #ffffff10; }
+  .structure-list :global(.list-empty) { padding: 10px; font-size: 13px; color: var(--muted); }
+  .selection-actions { margin-bottom: 28px; }
+  .structure-info { border-top: 1px solid var(--line); padding-top: 24px; }
+  h2 { font-size: 23px; line-height: 1.5; font-weight: 400; margin: 0 0 8px; }
+  .english { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; margin: 0 0 22px; }
+  dl { margin: 0; font-size: 13px; line-height: 1.9; }
+  dl :global(dt) { color: var(--muted); font-size: 11px; margin: 16px 0 5px; }
+  dl :global(dd) { margin: 0; overflow-wrap: anywhere; }
+  .model-information { color: var(--muted); font-size: 11px; line-height: 1.9; margin-top: 20px; }
+  .model-information a { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 850px) {
+    .atlas-layout { grid-template-columns: 1fr; }
+    .viewer { width: 100%; aspect-ratio: 2 / 3; }
+    .atlas-sidebar { border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+    .anatomy-page { width: calc(100% - 32px); }
+  }
+</style>
